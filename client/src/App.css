@@ -1608,6 +1608,9 @@ body {
 }
 
 #home_pg_food .food_art {
+  padding: 2rem;
+  border-radius: 1.2rem;
+  border: solid 0.2px;
   min-width: 0;
   display: grid;
   place-items: center;
