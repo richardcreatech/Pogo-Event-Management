@@ -1,0 +1,337 @@
+.pogo-chatbot {
+  --chat-bg: #100d17;
+  --chat-surface: #1c1725;
+  --chat-border: rgba(199, 125, 255, 0.24);
+  --chat-purple: #c77dff;
+  --chat-text: #f5efff;
+  --chat-muted: #b8aec7;
+
+  position: fixed;
+  z-index: 1200;
+  inset: 0;
+  pointer-events: none;
+  font-family: Arial, sans-serif;
+}
+
+.pogo-chatbot__launcher {
+  position: fixed;
+  right: clamp(18px, 3vw, 32px);
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  z-index: 2;
+  display: grid;
+  width: 60px;
+  height: 60px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 50%;
+  background: var(--chat-purple);
+  box-shadow: 0 8px 26px rgba(63, 24, 91, 0.4), 0 0 24px rgba(199, 125, 255, 0.24);
+  color: #17131f;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(18px, 18px) scale(0.82);
+  transition:
+    opacity 0.28s ease,
+    transform 0.38s cubic-bezier(0.2, 0.85, 0.25, 1.25),
+    box-shadow 0.2s ease,
+    visibility 0s linear 0.38s;
+  pointer-events: auto;
+}
+
+.pogo-chatbot__launcher.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(0, 0) scale(1);
+  transition-delay: 0s;
+}
+
+.pogo-chatbot__launcher.is-visible:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 12px 30px rgba(63, 24, 91, 0.48), 0 0 30px rgba(199, 125, 255, 0.3);
+}
+
+.pogo-chatbot__launcher:focus-visible,
+.pogo-chatbot__close:focus-visible,
+.pogo-chatbot__send:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.pogo-chatbot__launcher:disabled {
+  cursor: default;
+}
+
+.pogo-chatbot__panel {
+  position: fixed;
+  right: clamp(18px, 3vw, 32px);
+  bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  z-index: 1;
+  display: flex;
+  width: min(360px, calc(100vw - 32px));
+  height: min(520px, calc(100dvh - 120px));
+  min-height: min(320px, calc(100dvh - 120px));
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--chat-border);
+  border-radius: 18px;
+  background: var(--chat-bg);
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.48), 0 0 32px rgba(145, 75, 186, 0.16);
+  color: var(--chat-text);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px) scale(0.96);
+  transform-origin: bottom right;
+  transition:
+    opacity 0.2s ease,
+    transform 0.24s cubic-bezier(0.2, 0.8, 0.25, 1),
+    visibility 0s linear 0.24s;
+  pointer-events: none;
+}
+
+.pogo-chatbot__panel.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+  transition-delay: 0s;
+  pointer-events: auto;
+}
+
+.pogo-chatbot__header {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 11px;
+  padding: 14px 15px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--chat-surface);
+}
+
+.pogo-chatbot__header-icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--chat-purple);
+  color: #17131f;
+}
+
+.pogo-chatbot__heading {
+  min-width: 0;
+  flex: 1;
+}
+
+.pogo-chatbot__heading h2 {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.pogo-chatbot__status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+  color: var(--chat-muted);
+  font-size: 11px;
+}
+
+.pogo-chatbot__status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #75dfa2;
+  box-shadow: 0 0 8px rgba(117, 223, 162, 0.45);
+}
+
+.pogo-chatbot__close,
+.pogo-chatbot__send {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 0;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.pogo-chatbot__close {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--chat-muted);
+}
+
+.pogo-chatbot__close:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--chat-text);
+}
+
+.pogo-chatbot__messages {
+  display: flex;
+  min-height: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 11px;
+  overflow-y: auto;
+  padding: 17px 14px;
+  overscroll-behavior: contain;
+  scrollbar-color: #51425f transparent;
+  scrollbar-width: thin;
+}
+
+.pogo-chatbot__message {
+  max-width: 86%;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 14px;
+  animation: pogo-chatbot-message-in 0.22s ease both;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.pogo-chatbot__message.is-bot {
+  align-self: flex-start;
+  border-top-left-radius: 5px;
+  background: #211a2c;
+  color: var(--chat-text);
+}
+
+.pogo-chatbot__message.is-user {
+  align-self: flex-end;
+  border-color: rgba(199, 125, 255, 0.38);
+  border-top-right-radius: 5px;
+  background: #3a2450;
+  color: #fff;
+}
+
+.pogo-chatbot__typing {
+  display: inline-flex;
+  min-width: 52px;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 12px;
+}
+
+.pogo-chatbot__typing span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--chat-muted);
+  animation: pogo-chatbot-typing 0.9s ease-in-out infinite;
+}
+
+.pogo-chatbot__typing span:nth-child(2) {
+  animation-delay: 0.12s;
+}
+
+.pogo-chatbot__typing span:nth-child(3) {
+  animation-delay: 0.24s;
+}
+
+.pogo-chatbot__composer {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 9px;
+  padding: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--chat-surface);
+}
+
+.pogo-chatbot__composer input {
+  width: 0;
+  min-width: 0;
+  height: 42px;
+  flex: 1 1 auto;
+  padding: 0 13px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  outline: none;
+  background: #100d17;
+  color: var(--chat-text);
+  font: inherit;
+  font-size: 13px;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.pogo-chatbot__composer input::placeholder {
+  color: #91879c;
+}
+
+.pogo-chatbot__composer input:focus {
+  border-color: var(--chat-purple);
+  box-shadow: 0 0 0 3px rgba(199, 125, 255, 0.14);
+}
+
+.pogo-chatbot__send {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--chat-purple);
+  color: #17131f;
+}
+
+.pogo-chatbot__send:not(:disabled):hover {
+  transform: translateY(-1px);
+  background: #d59aff;
+}
+
+.pogo-chatbot__send:disabled {
+  background: #51425f;
+  color: #a99db5;
+  cursor: not-allowed;
+}
+
+@keyframes pogo-chatbot-message-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pogo-chatbot-typing {
+  50% {
+    opacity: 0.35;
+    transform: translateY(-2px);
+  }
+}
+
+@media (max-width: 600px) {
+  .pogo-chatbot__launcher {
+    right: 18px;
+    bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+    width: 56px;
+    height: 56px;
+  }
+
+  .pogo-chatbot__panel {
+    right: 12px;
+    bottom: calc(146px + env(safe-area-inset-bottom, 0px));
+    width: calc(100vw - 24px);
+    height: min(500px, calc(100dvh - 170px));
+    min-height: min(280px, calc(100dvh - 170px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pogo-chatbot__launcher,
+  .pogo-chatbot__panel,
+  .pogo-chatbot__close,
+  .pogo-chatbot__send {
+    transition-duration: 0.01ms;
+  }
+
+  .pogo-chatbot__message,
+  .pogo-chatbot__typing span {
+    animation: none;
+  }
+}

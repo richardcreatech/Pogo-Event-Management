@@ -4,6 +4,7 @@ import { Link, Outlet } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { gsap } from "gsap";
+import PogoChatbot from "./PogoChatbot";
 
 function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -180,6 +181,7 @@ function Home() {
 
         <Outlet />
       </div>
+      <PogoChatbot />
     </main>
   );
 }
