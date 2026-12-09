@@ -3,6 +3,7 @@ import IntroSection from "./IntroSection";
 import PogoDiscoSection from "./PogoDiscoSection";
 import DreamRealitySection from "./DreamRealitySection";
 import PogoFoodSection from "./PogoFoodSection";
+import PogoMarqueeSection from "./PogoMarqueeSection";
 
 function Page_One() {
   return (
@@ -26,6 +27,8 @@ function Page_One() {
 
       {/* Call to Action Section */}
       <section id="home_pg_cta"></section>
+
+      <PogoMarqueeSection />
     </section>
   );
 }
