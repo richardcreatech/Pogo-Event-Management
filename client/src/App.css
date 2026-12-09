@@ -3,7 +3,7 @@
 :root {
   --intro-prev: #eaf6ff; /* hero background above */
   --intro-bg: #083d77; /* this section */
-  --intro-next: #eaf6ff; /* events background below */
+  --intro-next: #0b0b10; /* disco section below */
   --intro-accent: #009ffd;
   --intro-ink: #eaf6ff;
   --wave-h: clamp(56px, 9vw, 150px);
@@ -894,11 +894,12 @@ body {
    ========================================================== */
 
 #home_pg_disco {
-  --ink: #17131f;
-  --blue: #009ffd;
-  --navy: #083d77;
-  --paper: #eaf6ff;
-  --muted: #77717f;
+  --ink: #f5efff;
+  --blue: #c77dff;
+  --navy: #6a36a4;
+  --paper: #0b0b10;
+  --muted: #b8aec7;
+  --surface: #17131f;
   --avatar: clamp(76px, 8.5vw, 112px);
   --ball: clamp(250px, 31vw, 410px);
   --card-w: min(260px, calc(100vw - 48px));
@@ -906,20 +907,37 @@ body {
   position: relative;
   width: 100%;
   overflow: hidden;
-  padding: clamp(24px, 4vw, 56px) clamp(20px, 5vw, 72px) clamp(56px, 7vw, 110px);
+  padding: clamp(24px, 4vw, 56px) clamp(20px, 5vw, 72px)
+    calc(var(--wave-h) + clamp(32px, 5vw, 72px));
   background-color: var(--paper);
-  background-image: radial-gradient(rgba(8, 61, 119, 0.1) 1.2px, transparent 1.7px);
+  background-image: radial-gradient(rgba(199, 125, 255, 0.12) 1.2px, transparent 1.7px);
   background-size: 16px 16px;
   color: var(--ink);
 }
 
 #home_pg_disco .disco_inner {
   position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   max-width: 1240px;
   min-height: clamp(740px, 63vw, 880px);
   margin: 0 auto;
+}
+
+#home_pg_disco .disco_wave {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: var(--wave-h);
+  pointer-events: none;
+}
+
+#home_pg_disco .disco_wave path {
+  fill: #eaf6ff;
 }
 
 #home_pg_disco .disco_inner > * {
@@ -1006,7 +1024,7 @@ body {
 #home_pg_disco .pogo_rope {
   display: block;
   width: 3px;
-  background: repeating-linear-gradient(180deg, var(--ink) 0 4px, #4a4458 4px 6px);
+  background: repeating-linear-gradient(180deg, var(--ink) 0 4px, #6c5a77 4px 6px);
 }
 
 #home_pg_disco .disco_rope {
@@ -1030,7 +1048,7 @@ body {
   display: block;
   width: 100%;
   height: 100%;
-  filter: drop-shadow(8px 10px 0 rgba(8, 61, 119, 0.16));
+  filter: drop-shadow(8px 10px 0 rgba(199, 125, 255, 0.2));
 }
 
 /* ---------- CHARACTERS ---------- */
@@ -1089,7 +1107,7 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: drop-shadow(4px 4px 0 rgba(8, 61, 119, 0.25));
+  filter: drop-shadow(4px 4px 0 rgba(199, 125, 255, 0.25));
   transition: filter 0.3s ease;
 }
 
@@ -1140,9 +1158,9 @@ body {
   align-items: flex-start;
   width: var(--card-w);
   padding: 16px 14px 14px;
-  border: 2px solid var(--ink);
+  border: 2px solid var(--blue);
   border-radius: 6px;
-  background: #fff;
+  background: var(--surface);
   box-shadow: 6px 6px 0 var(--navy);
   pointer-events: auto;
 
@@ -1186,7 +1204,7 @@ body {
   left: 50%;
   width: 56px;
   height: 18px;
-  background: rgba(0, 159, 253, 0.75);
+  background: rgba(199, 125, 255, 0.75);
   transform: translateX(-50%) rotate(-3deg);
 }
 
@@ -1196,7 +1214,7 @@ body {
   height: 58px;
   border: 2px solid var(--ink);
   border-radius: 50%;
-  background: var(--paper);
+  background: #25202d;
   overflow: hidden;
 }
 
@@ -1226,7 +1244,7 @@ body {
   margin-top: 6px;
   font-size: 13px;
   line-height: 1.55;
-  color: #4d4857;
+  color: var(--muted);
 }
 
 /* ---------- TABLET ---------- */

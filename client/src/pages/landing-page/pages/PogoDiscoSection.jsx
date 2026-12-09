@@ -7,6 +7,28 @@ import { CHARACTERS, COPY, DISCO_BALL } from "./discoData";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const WAVE_WIDTH = 1440;
+const WAVE_HEIGHT = 160;
+const WAVE_STEPS = 72;
+
+function wavePath(base, amp, phase) {
+  let d = `M0,${WAVE_HEIGHT} `;
+  for (let i = 0; i <= WAVE_STEPS; i++) {
+    const x = (i / WAVE_STEPS) * WAVE_WIDTH;
+    const t = (i / WAVE_STEPS) * Math.PI * 2;
+    const y =
+      base +
+      amp *
+        (0.6 * Math.sin(t + phase) +
+          0.3 * Math.sin(t * 2.3 - phase * 1.4 + 1.2) +
+          0.1 * Math.sin(t * 3.7 + phase * 0.7));
+    d += `L${x.toFixed(1)},${y.toFixed(1)} `;
+  }
+  return `${d}L${WAVE_WIDTH},${WAVE_HEIGHT} Z`;
+}
+
+const STATIC_WAVE = wavePath(82, 16, 2.1);
+
 function Copy({ className, data, headingId }) {
   const [a, em, b] = data.heading;
   return (
@@ -25,6 +47,8 @@ function Copy({ className, data, headingId }) {
 function PogoDiscoSection() {
   const rootRef = useRef(null);
   const pendantRef = useRef(null);
+  const waveRef = useRef(null);
+  const wavePathRef = useRef(null);
   const [rotating, setRotating] = useState(false);
   const [hoverId, setHoverId] = useState(null);
   const [pinnedId, setPinnedId] = useState(null);
@@ -56,6 +80,26 @@ function PogoDiscoSection() {
           "land"
         )
         .call(() => setRotating(true), null, "land+=0.3");
+
+      const wave = { p: 0 };
+      gsap.to(wave, {
+        p: 1,
+        ease: "none",
+        onUpdate: () => {
+          wavePathRef.current?.setAttribute(
+            "d",
+            wavePath(124 - 62 * wave.p, 12 + 10 * wave.p, 2.1 - wave.p * 2.4)
+          );
+        },
+        scrollTrigger: {
+          trigger: waveRef.current,
+          start: "top bottom",
+          end: "bottom 40%",
+          scrub: 0.8,
+        },
+      });
+
+      return () => wavePathRef.current?.setAttribute("d", STATIC_WAVE);
     });
     return () => mm.revert();
   }, []);
@@ -110,6 +154,16 @@ function PogoDiscoSection() {
 
         <Copy className="disco_copy_bl" data={COPY.bottomLeft} headingId="disco_heading_b" />
       </div>
+      <svg
+        ref={waveRef}
+        className="disco_wave"
+        viewBox={`0 0 ${WAVE_WIDTH} ${WAVE_HEIGHT}`}
+        preserveAspectRatio="none"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path ref={wavePathRef} d={STATIC_WAVE} />
+      </svg>
     </section>
   );
 }
