@@ -1,6 +1,8 @@
 import HeroSection from "./HeroSection";
 import IntroSection from "./IntroSection";
 import PogoDiscoSection from "./PogoDiscoSection";
+import DreamRealitySection from "./DreamRealitySection";
+import PogoFoodSection from "./PogoFoodSection";
 
 function Page_One() {
   return (
@@ -14,8 +16,10 @@ function Page_One() {
       {/* Disco Character Showcase */}
       <PogoDiscoSection />
 
-      {/* Events Preview Section */}
-      <section id="home_pg_events"></section>
+      {/* Dream / Reality Reveal */}
+      <DreamRealitySection />
+
+       <PogoFoodSection />
 
       {/* Features Section */}
       <section id="home_pg_features"></section>
