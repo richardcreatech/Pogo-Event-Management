@@ -1,4 +1,4 @@
-import React from "react";
+import IntroSection from "./IntroSection";
 
 function Page_One() {
   return (
@@ -6,7 +6,8 @@ function Page_One() {
       {/* HERO SECTION */}
       <section id="home_pg_hero">
         <div className="hero_content">
-            {/* Discover a world of */}
+          {/* Discover a world of */}
+          <span className="go_outside">Go Outside Today</span>
             <h1>
               Discover a world of
              <br /> <span className="highlighted"> unforgettable </span>
@@ -24,7 +25,7 @@ function Page_One() {
       </section>
 
       {/* About / Introduction Section */}
-      <section id="home_pg_intro"> </section>
+      <IntroSection />
 
       {/* Events Preview Section */}
       <section id="home_pg_events"></section>

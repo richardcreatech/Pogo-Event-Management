@@ -54,9 +54,6 @@ function Home() {
           floatingRef.current = false;
           returningRef.current = false;
           returnTimerRef.current = null;
-          document
-            .getElementById("home_pg")
-            ?.style.removeProperty("--home-header-height");
           setIsFloating(false);
           setIsReturning(false);
         }, 240);
