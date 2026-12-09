@@ -1,4 +1,30 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
+
+const WAVE_WIDTH = 1440;
+const WAVE_HEIGHT = 160;
+const WAVE_STEPS = 72;
+
+function wavePath(base, amp, phase) {
+  let d = `M0,${WAVE_HEIGHT} `;
+  for (let i = 0; i <= WAVE_STEPS; i++) {
+    const x = (i / WAVE_STEPS) * WAVE_WIDTH;
+    const t = (i / WAVE_STEPS) * Math.PI * 2;
+    const y =
+      base +
+      amp *
+        (0.6 * Math.sin(t + phase) +
+          0.3 * Math.sin(t * 2.3 - phase * 1.4 + 1.2) +
+          0.1 * Math.sin(t * 3.7 + phase * 0.7));
+    d += `L${x.toFixed(1)},${y.toFixed(1)} `;
+  }
+  return `${d}L${WAVE_WIDTH},${WAVE_HEIGHT} Z`;
+}
+
+const STATIC_WAVE = wavePath(82, 16, 2.1);
 
 function FoodIllustration({ isOpen }) {
   return (
@@ -207,7 +233,34 @@ function FoodIllustration({ isOpen }) {
 }
 
 function PogoFoodSection() {
+  const waveRef = useRef(null);
+  const wavePathRef = useRef(null);
   const [isOpen, setIsOpen] = useState(false);
+
+  useEffect(() => {
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const wave = { p: 0 };
+      gsap.to(wave, {
+        p: 1,
+        ease: "none",
+        onUpdate: () => {
+          wavePathRef.current?.setAttribute(
+            "d",
+            wavePath(124 - 62 * wave.p, 12 + 10 * wave.p, 2.1 - wave.p * 2.4)
+          );
+        },
+        scrollTrigger: {
+          trigger: waveRef.current,
+          start: "top bottom",
+          end: "bottom 40%",
+          scrub: 0.8,
+        },
+      });
+      return () => wavePathRef.current?.setAttribute("d", STATIC_WAVE);
+    });
+    return () => mm.revert();
+  }, []);
 
   return (
     <section id="home_pg_food" className={isOpen ? "is-open" : ""}>
@@ -250,6 +303,16 @@ function PogoFoodSection() {
           </button>
         </div>
       </div>
+      <svg
+        ref={waveRef}
+        className="food_wave"
+        viewBox={`0 0 ${WAVE_WIDTH} ${WAVE_HEIGHT}`}
+        preserveAspectRatio="none"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path ref={wavePathRef} d={STATIC_WAVE} />
+      </svg>
     </section>
   );
 }
