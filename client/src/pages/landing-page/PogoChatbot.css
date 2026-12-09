@@ -1,10 +1,10 @@
 .pogo-chatbot {
-  --chat-bg: #100d17;
-  --chat-surface: #1c1725;
-  --chat-border: rgba(228, 63, 111, 0.24);
-  --chat-accent: #E43F6F;
-  --chat-text: #f5efff;
-  --chat-muted: #b8aec7;
+  --chat-bg: #0b0b10;
+  --chat-surface: #17131f;
+  --chat-border: #000;
+  --chat-accent: #009ffd;
+  --chat-text: #fff;
+  --chat-muted: #b8c5d1;
 
   position: fixed;
   z-index: 1200;
@@ -22,10 +22,10 @@
   width: 60px;
   height: 60px;
   place-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  border: 1px solid var(--chat-border);
   border-radius: 50%;
   background: var(--chat-accent);
-  color: #17131f;
+  color: #0b0b10;
   cursor: pointer;
   opacity: 0;
   visibility: hidden;
@@ -111,7 +111,7 @@
   place-items: center;
   border-radius: 12px;
   background: var(--chat-accent);
-  color: #17131f;
+  color: #0b0b10;
 }
 
 .pogo-chatbot__heading {
@@ -191,16 +191,16 @@
 .pogo-chatbot__message.is-bot {
   align-self: flex-start;
   border-top-left-radius: 5px;
-  background: #211a2c;
+  background: #171d26;
   color: var(--chat-text);
 }
 
 .pogo-chatbot__message.is-user {
   align-self: flex-end;
-  border-color: rgba(228, 63, 111, 0.38);
+  border-color: #007bc4;
   border-top-right-radius: 5px;
-  background: #E43F6F;
-  color: #fff;
+  background: var(--chat-accent);
+  color: #0b0b10;
 }
 
 .pogo-chatbot__typing {
@@ -247,7 +247,7 @@
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 12px;
   outline: none;
-  background: #100d17;
+  background: #0b0b10;
   color: var(--chat-text);
   font: inherit;
   font-size: 13px;
@@ -255,7 +255,7 @@
 }
 
 .pogo-chatbot__composer input::placeholder {
-  color: #91879c;
+  color: #9aa8b5;
 }
 
 .pogo-chatbot__composer input:focus {
@@ -267,17 +267,17 @@
   height: 42px;
   border-radius: 12px;
   background: var(--chat-accent);
-  color: #17131f;
+  color: #0b0b10;
 }
 
 .pogo-chatbot__send:not(:disabled):hover {
   transform: translateY(-1px);
-  background: #f04d7c;
+  background: #31b5ff;
 }
 
 .pogo-chatbot__send:disabled {
-  background: #51425f;
-  color: #a99db5;
+  background: #263746;
+  color: #b8c5d1;
   cursor: not-allowed;
 }
 
