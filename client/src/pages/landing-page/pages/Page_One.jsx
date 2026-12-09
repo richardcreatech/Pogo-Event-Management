@@ -1,5 +1,6 @@
 import HeroSection from "./HeroSection";
 import IntroSection from "./IntroSection";
+import PogoDiscoSection from "./PogoDiscoSection";
 
 function Page_One() {
   return (
@@ -9,6 +10,9 @@ function Page_One() {
 
       {/* About / Introduction Section */}
       <IntroSection />
+
+      {/* Disco Character Showcase */}
+      <PogoDiscoSection />
 
       {/* Events Preview Section */}
       <section id="home_pg_events"></section>
