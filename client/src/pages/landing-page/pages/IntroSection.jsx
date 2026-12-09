@@ -1,7 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import "./IntroSection.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -99,219 +98,90 @@ function Wave({ edge, pathRef, waveRef, initialD }) {
 /* ------------------------------------------------------------------ */
 /* Helper component: custom video player                               */
 /* ------------------------------------------------------------------ */
-function NativeVideoPlayer({ src, poster }) {
-  const videoRef = useRef(null);
-  const hasSource = Boolean(src);
 
-  const [playing, setPlaying] = useState(false);
-  const [muted, setMuted] = useState(true);
-  const [current, setCurrent] = useState(0);
-  const [duration, setDuration] = useState(0);
-  const [scrubbing, setScrubbing] = useState(false);
 
-  // Native media events -> React state. Cleaned up on unmount.
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return undefined;
-
-    const onMeta = () => setDuration(video.duration || 0);
-    const onTime = () => {
-      if (!scrubbing) setCurrent(video.currentTime);
-    };
-    const onPlay = () => setPlaying(true);
-    const onPause = () => setPlaying(false);
-    const onVolume = () => setMuted(video.muted || video.volume === 0);
-
-    video.addEventListener("loadedmetadata", onMeta);
-    video.addEventListener("durationchange", onMeta);
-    video.addEventListener("timeupdate", onTime);
-    video.addEventListener("play", onPlay);
-    video.addEventListener("pause", onPause);
-    video.addEventListener("ended", onPause);
-    video.addEventListener("volumechange", onVolume);
-
-    // Sync in case metadata loaded before listeners attached.
-    if (video.readyState >= 1) onMeta();
-    onVolume();
-
-    return () => {
-      video.removeEventListener("loadedmetadata", onMeta);
-      video.removeEventListener("durationchange", onMeta);
-      video.removeEventListener("timeupdate", onTime);
-      video.removeEventListener("play", onPlay);
-      video.removeEventListener("pause", onPause);
-      video.removeEventListener("ended", onPause);
-      video.removeEventListener("volumechange", onVolume);
-    };
-  }, [scrubbing]);
-
-  const togglePlay = () => {
-    const video = videoRef.current;
-    if (!video || !hasSource) return;
-    if (video.paused) {
-      const attempt = video.play();
-      if (attempt && typeof attempt.catch === "function") attempt.catch(() => {});
-    } else {
-      video.pause();
-    }
-  };
-
-  const toggleMute = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    video.muted = !video.muted;
-  };
-
-  const handleSeek = (event) => {
-    const video = videoRef.current;
-    const value = Number(event.target.value);
-    setCurrent(value);
-    if (video && Number.isFinite(value)) video.currentTime = value;
-  };
-
-  const progress = duration > 0 ? (current / duration) * 100 : 0;
-
-  return (
-    <div
-      className={`video_frame${playing ? " is-playing" : ""}${
-        hasSource ? "" : " is-empty"
-      }`}
-    >
-      <video
-        ref={videoRef}
-        src={hasSource ? src : undefined}
-        poster={poster || undefined}
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        onClick={togglePlay}
-        aria-label="Pogo introduction video"
-      />
-
-      {!hasSource && (
-        <div className="video_placeholder" aria-hidden="true">
-          <span>Video coming soon</span>
-        </div>
-      )}
-
-      <div className="video_overlay" aria-hidden="true" />
-
-      <button
-        type="button"
-        className="video_play"
-        onClick={togglePlay}
-        disabled={!hasSource}
-        aria-label={playing ? "Pause video" : "Play video"}
-      >
-        {playing ? <PauseIcon /> : <PlayIcon />}
-      </button>
-
-      <div className="video_bar">
-        <span className="video_time" aria-hidden="true">
-          {formatTime(current)}
-        </span>
-
-        <input
-          type="range"
-          className="video_slider"
-          min={0}
-          max={duration || 0}
-          step={0.1}
-          value={Math.min(current, duration || 0)}
-          style={{ "--progress": `${progress}%` }}
-          onChange={handleSeek}
-          onPointerDown={() => setScrubbing(true)}
-          onPointerUp={() => setScrubbing(false)}
-          onPointerCancel={() => setScrubbing(false)}
-          disabled={!hasSource || !duration}
-          aria-label="Seek video"
-          aria-valuetext={`${formatTime(current)} of ${formatTime(duration)}`}
-        />
-
-        <span className="video_time" aria-hidden="true">
-          {formatTime(duration)}
-        </span>
-
-        <button
-          type="button"
-          className="video_mute"
-          onClick={toggleMute}
-          disabled={!hasSource}
-          aria-label={muted ? "Unmute video" : "Mute video"}
-          aria-pressed={muted}
-        >
-          {muted ? <VolumeOffIcon /> : <VolumeOnIcon />}
-        </button>
-      </div>
-    </div>
-  );
-}
-
-/* Source detection + YouTube embed ---------------------------------- */
 function detectVideoSource(url) {
-  if (!url) return { type: "empty" };
+  if (!url) return { type: "empty", url: null };
+
   try {
     const parsed = new URL(url, window.location.origin);
-    const host = parsed.hostname.replace(/^www\./, "");
+    const hostname = parsed.hostname.replace(/^www\./, "");
 
-    if (host === "youtu.be" || host.endsWith("youtube.com")) {
+    // YouTube URLs
+    if (hostname === "youtu.be" || hostname.endsWith("youtube.com")) {
       let videoId = "";
-      if (host === "youtu.be") {
+
+      if (hostname === "youtu.be") {
         videoId = parsed.pathname.split("/")[1];
       } else if (parsed.pathname === "/watch") {
         videoId = parsed.searchParams.get("v");
       } else {
-        videoId =
-          parsed.pathname.match(/^\/(?:embed|shorts|live)\/([^/?]+)/)?.[1] || "";
+        const match = parsed.pathname.match(
+          /^\/(?:embed|shorts|live)\/([^/?]+)/
+        );
+        videoId = match?.[1] || "";
       }
-      return videoId ? { type: "youtube", videoId } : { type: "unsupported" };
+
+      return videoId
+        ? { type: "youtube", videoId }
+        : { type: "unsupported", url };
     }
 
-    if (/\.(mp4|webm|ogg)$/i.test(parsed.pathname)) {
+    // Direct video files
+    if (/\.(mp4|webm|ogg)(?:$)/i.test(parsed.pathname)) {
       return { type: "native", url };
     }
-    return { type: "unsupported" };
+
+    return { type: "unsupported", url };
   } catch {
-    return { type: "unsupported" };
+    return { type: "unsupported", url };
   }
 }
 
+
 function YouTubePlayer({ videoId }) {
   return (
-    <div className="video_frame is-embed">
-      <iframe
-        src={`https://www.youtube-nocookie.com/embed/${videoId}?rel=0&playsinline=1`}
-        title="Pogo introduction video"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        allowFullScreen
-        referrerPolicy="strict-origin-when-cross-origin"
-      />
-    </div>
+    <iframe
+      src={`https://www.youtube-nocookie.com/embed/${videoId}?rel=0`}
+      title="Pogo introduction video"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allowFullScreen
+      referrerPolicy="strict-origin-when-cross-origin"
+    />
   );
 }
+
+
+
 
 function VideoPlayer({ src, poster }) {
   const source = detectVideoSource(src);
 
-  if (source.type === "native") {
-    return <NativeVideoPlayer src={source.url} poster={poster} />;
-  }
-  if (source.type === "youtube") {
-    return <YouTubePlayer videoId={source.videoId} />;
-  }
   return (
-    <div className="video_frame is-empty">
-      <div className="video_placeholder">
-        <span>
-          {source.type === "empty"
-            ? "Video coming soon"
-            : "This video format isn't supported."}
-        </span>
-      </div>
+    <div className="video_frame">
+      {source.type === "native" && (
+        <NativeVideoPlayer src={source.url} poster={poster} />
+      )}
+
+      {source.type === "youtube" && (
+        <YouTubePlayer videoId={source.videoId} />
+      )}
+
+      {source.type === "empty" && (
+        <div className="video_placeholder">
+          Video coming soon
+        </div>
+      )}
+
+      {source.type === "unsupported" && (
+        <div className="video_placeholder">
+          This video format isn't supported.
+        </div>
+      )}
     </div>
   );
 }
+
 
 /* ------------------------------------------------------------------ */
 /* Main section                                                        */
@@ -351,7 +221,6 @@ function IntroSection() {
           wavePath("bottom", 124 - 62 * p, 12 + 10 * p, 2.1 - p * 2.4)
         );
       };
-
       // Scroll-scrubbed: these only run while the wave is in the scroll range.
       gsap.to(top, {
         p: 1,
