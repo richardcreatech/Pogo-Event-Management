@@ -19,29 +19,11 @@ function Home() {
   const closeMenu = () => setMenuOpen(false);
 
   useEffect(() => {
-    const hero = document.getElementById("home_pg_hero");
-    if (!hero) {
-      floatingRef.current = false;
-      returningRef.current = false;
-      if (returnTimerRef.current !== null) {
-        window.clearTimeout(returnTimerRef.current);
-        returnTimerRef.current = null;
-      }
-      queueMicrotask(() => {
-        setIsFloating(false);
-        setIsReturning(false);
-        setMenuOpen(false);
-      });
-      document
-        .getElementById("home_pg")
-        ?.style.removeProperty("--home-header-height");
-      return undefined;
-    }
-
     const syncNavigation = () => {
-      const hasPassedHero = hero.getBoundingClientRect().bottom <= 0;
+      const hasScrolledPastHeader =
+        window.scrollY > 48 || window.scrollY >= document.documentElement.clientHeight * 0.08;
 
-      if (hasPassedHero) {
+      if (hasScrolledPastHeader) {
         if (window.matchMedia("(min-width: 769px)").matches) {
           setMenuOpen(false);
         }

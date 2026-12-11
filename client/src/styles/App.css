@@ -36,6 +36,10 @@ body {
   align-items: center;
 
   position: relative;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 #home_pg.is-home-page #lnd_pg_header:not(.is-floating) {
@@ -95,7 +99,7 @@ body {
 }
 
 #home_pg #lnd_pg_nav a:hover {
-  color: #8b5cf6;
+  color: #2667ff;
 }
 
 /* BUTTON */
@@ -107,8 +111,9 @@ body {
   border: none;
   border-radius: 3.5px;
   padding: 12px 21px;
-  outline: solid 2px black;
-  color: #333;
+  outline: solid 2px #171738;
+  color: #171738;
+  background: #fff8f0;
 
   font-size: 13px;
   font-weight: 600;
@@ -126,8 +131,8 @@ body {
 /* MOBILE MENU */
 #home_pg .lnd_pg_menu_toggle {
   display: none;
-  background: #f5f0ff;
-  color: #1a086c;
+  background: #fff8f0;
+  color: #171738;
 
   border: none;
   border-radius: 12px;
@@ -226,6 +231,7 @@ body {
 
 #home_pg.is-nav-floating {
   padding-top: var(--home-header-height, 0px);
+  padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
 }
 
 #home_pg #lnd_pg_header.is-floating {
@@ -237,10 +243,10 @@ body {
   max-width: calc(100vw - 24px);
   padding: 10px 16px;
   gap: 18px;
-  border: 1px solid rgba(8, 61, 119, 0.14);
+  border: 1px solid rgba(173, 215, 246, 0.62);
   border-radius: 18px;
-  background: rgba(234, 246, 255, 0.86);
-  box-shadow: 0 12px 36px rgba(8, 61, 119, 0.16);
+  background: rgba(173, 215, 246, 0.82);
+  box-shadow: 0 12px 36px rgba(2, 24, 43, 0.18);
   -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
   opacity: 0;
@@ -270,13 +276,13 @@ body {
 }
 
 #home_pg #lnd_pg_header.is-floating #lnd_pg_nav a {
-  color: #17324d;
+  color: #171738;
   font-size: 13px;
   white-space: nowrap;
 }
 
 #home_pg #lnd_pg_header.is-floating #lnd_pg_nav a:hover {
-  color: #083d77;
+  color: #2667ff;
 }
 
 #home_pg #lnd_pg_header.is-floating #lnd_pg_header_btns {
@@ -288,15 +294,15 @@ body {
   padding: 9px 14px;
   border-radius: 8px;
   outline: none;
-  background: #009ffd;
-  color: #fff;
+  background: #2667ff;
+  color: #fff8f0;
   font-size: 12px;
   white-space: nowrap;
 }
 
 #home_pg #lnd_pg_header.is-floating .lnd_pg_btn:hover {
-  background: #083d77;
-  box-shadow: 0 4px 12px rgba(8, 61, 119, 0.2);
+  background: #3423a6;
+  box-shadow: 0 4px 12px rgba(46, 23, 96, 0.22);
 }
 
 #home_pg #lnd_pg_header.is-floating .mobile_waitlist {
@@ -318,10 +324,10 @@ body {
     padding: 7px;
     justify-content: center;
     gap: 0;
-    border: 1px solid rgba(255, 255, 255, 0.62);
+    border: 1px solid rgba(173, 215, 246, 0.62);
     border-radius: 16px;
-    background: rgba(234, 246, 255, 0.82);
-    box-shadow: 0 10px 28px rgba(8, 61, 119, 0.18);
+    background: rgba(173, 215, 246, 0.82);
+    box-shadow: 0 10px 28px rgba(2, 24, 43, 0.18);
   }
 
   #home_pg #lnd_pg_header.is-floating .lnd_pg_menu_toggle {
@@ -329,10 +335,10 @@ body {
     width: 38px;
     height: 38px;
     padding: 8px;
-    border: 1px solid rgba(8, 61, 119, 0.12);
+    border: 1px solid rgba(38, 103, 255, 0.18);
     border-radius: 11px;
-    background: rgba(255, 255, 255, 0.72);
-    color: #1a086c;
+    background: rgba(255, 248, 240, 0.86);
+    color: #171738;
     outline: none;
   }
 
@@ -368,12 +374,12 @@ body {
     background:
       repeating-linear-gradient(
         0deg,
-        rgba(29, 26, 47, 0.055) 0,
-        rgba(29, 26, 47, 0.055) 1px,
+        rgba(23, 23, 56, 0.055) 0,
+        rgba(23, 23, 56, 0.055) 1px,
         transparent 1px,
         transparent 44px
       ),
-      rgba(255, 243, 220, 0.98);
+      rgba(255, 248, 240, 0.98);
     clip-path: inset(0 0 100% 0);
     transform: translateY(-8px);
     visibility: hidden;
@@ -391,7 +397,7 @@ body {
     right: 0;
     bottom: 0;
     height: calc(72px + env(safe-area-inset-bottom, 0px));
-    background: linear-gradient(to bottom, rgba(255, 243, 220, 0), rgba(255, 243, 220, 0.82));
+    background: linear-gradient(to bottom, rgba(255, 248, 240, 0), rgba(255, 248, 240, 0.82));
     pointer-events: none;
   }
 
@@ -419,7 +425,7 @@ body {
 
   .mobile_curtain__eyebrow {
     margin-bottom: 14px;
-    color: #ff5a4e;
+    color: #2667ff;
     font-size: 0.72rem;
     font-weight: 900;
     letter-spacing: 0.16em;
@@ -459,11 +465,11 @@ body {
     width: 100%;
     margin-top: 22px;
     padding: 14px 18px;
-    border: 2px solid #1d1a2f;
+    border: 2px solid #171738;
     border-radius: 8px;
-    background: #ff5a4e;
-    color: #fff;
-    box-shadow: 5px 5px 0 #1d1a2f;
+    background: #2667ff;
+    color: #fff8f0;
+    box-shadow: 5px 5px 0 #171738;
     font-size: 0.92rem;
     font-weight: 800;
     opacity: 0;
