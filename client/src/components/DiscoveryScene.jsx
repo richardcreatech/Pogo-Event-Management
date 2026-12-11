@@ -3,6 +3,19 @@ import { Link } from "react-router-dom";
 export default function DiscoveryScene() {
   return (
     <div className="adv__disc">
+      <div className="disc__stars" aria-hidden="true">
+        {Array.from({ length: 18 }, (_, index) => (
+          <i
+            key={index}
+            style={{
+              "--x": `${(index * 37) % 96}%`,
+              "--y": `${12 + ((index * 29) % 64)}%`,
+              "--delay": `${(index % 7) * 0.31}s`,
+              "--size": `${3 + (index % 3)}px`,
+            }}
+          />
+        ))}
+      </div>
       <div className="disc__copy">
         <h2>Discover a New Event Today</h2>
         <p>Your next favorite experience is just around the corner.</p>
