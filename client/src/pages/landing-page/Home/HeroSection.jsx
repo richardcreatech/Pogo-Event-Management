@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import heroImages from "./images";
+import heroImages from "../../../data/images";
 
 function HeroSection() {
   const [activeImage, setActiveImage] = useState(0);
