@@ -164,7 +164,10 @@ function Home() {
 
   return (
     <main id="lnd_pge">
-      <div id="home_pg" className={isFloating ? "is-nav-floating" : ""}>
+      <div
+        id="home_pg"
+        className={`${isFloating ? "is-nav-floating" : ""}${pathname === "/" ? " is-home-page" : ""}`}
+      >
         <header
           id="lnd_pg_header"
           className={isFloating ? `is-floating${isReturning ? " is-returning" : ""}` : ""}

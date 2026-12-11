@@ -1,6 +1,45 @@
+import { useEffect, useState } from "react";
+import heroImages from "./images";
+
 function HeroSection() {
+  const [activeImage, setActiveImage] = useState(0);
+
+  useEffect(() => {
+    heroImages.forEach(({ src }) => {
+      const image = new Image();
+      image.src = src;
+    });
+
+    if (
+      heroImages.length < 2 ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return undefined;
+    }
+
+    const intervalId = window.setInterval(() => {
+      setActiveImage((current) => (current + 1) % heroImages.length);
+    }, 6500);
+
+    return () => window.clearInterval(intervalId);
+  }, []);
+
   return (
     <section id="home_pg_hero">
+      <div className="hero_slideshow" aria-hidden="true">
+        {heroImages.map((image, index) => (
+          <div
+            className={`hero_slide${index === activeImage ? " is-active" : ""}`}
+            key={image.src}
+            style={{
+              backgroundImage: `url("${image.src}")`,
+              backgroundPosition: image.position,
+            }}
+          />
+        ))}
+      </div>
+      <div className="hero_light_overlay" aria-hidden="true" />
+
       <div className="hero_content">
         {/* Discover a world of */}
         <span className="go_outside">Go Outside Today</span>
