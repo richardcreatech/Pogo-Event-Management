@@ -1,15 +1,42 @@
 .oz {
   --p: 0%;
   --q: 0%;
+  --cream: #FFF8F0;
+  --ink: #171738;
+  --coral: #0197F6;
+  --mint: #87BFFF;
+  --sun: #ADD7F6;
+  --violet: #3423A6;
+  --midnight: #161032;
+  --navy: #02182B;
+  --electric: #2667FF;
+  --bright-blue: #3F8EFC;
+  --deep-purple: #2E1760;
   position: relative;
   height: 700vh;
+}
+
+#how_it_works_pg:has(.oz) {
+  --cream: #FFF8F0;
+  --ink: #171738;
+  --coral: #0197F6;
+  --mint: #87BFFF;
+  --sun: #ADD7F6;
+  --violet: #3423A6;
 }
 .oz__stage {
   position: sticky;
   top: 0;
   height: 100vh;
   overflow: hidden;
-  background: var(--coral) repeating-linear-gradient(90deg, rgba(0, 0, 0, 0) 0 0.9rem, rgba(255, 255, 255, 0.0784313725) 0.9rem 1rem);
+  background:
+    linear-gradient(135deg, rgba(255, 248, 240, 0.12), transparent 55%),
+    var(--coral)
+      repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0 0.9rem,
+        rgba(255, 248, 240, 0.14) 0.9rem 1rem
+      );
 }
 .oz__hint {
   position: absolute;
@@ -30,7 +57,10 @@
 .oz__gap {
   position: absolute;
   inset: 0;
-  background: radial-gradient(rgba(29, 26, 47, 0.1490196078) 1.5px, rgba(0, 0, 0, 0) 2px) 0 0/22px 22px, var(--cream);
+  background:
+    radial-gradient(rgba(23, 23, 56, 0.16) 1.5px, transparent 2px)
+      0 0/22px 22px,
+    var(--cream);
   clip-path: polygon(0 0, 100% 0, 100% var(--q), 50% var(--p), 0 var(--q));
 }
 .oz {
@@ -43,7 +73,11 @@
   bottom: 0;
   width: 1.6rem;
   translate: -50% 0;
-  background: repeating-linear-gradient(var(--ink) 0 0.45rem, rgba(0, 0, 0, 0) 0.45rem 0.9rem) left/50% 100% no-repeat, repeating-linear-gradient(rgba(0, 0, 0, 0) 0 0.45rem, var(--ink) 0.45rem 0.9rem) right/50% 100% no-repeat;
+  background:
+    repeating-linear-gradient(var(--ink) 0 0.45rem, transparent 0.45rem 0.9rem)
+      left/50% 100% no-repeat,
+    repeating-linear-gradient(transparent 0 0.45rem, var(--ink) 0.45rem 0.9rem)
+      right/50% 100% no-repeat;
 }
 .oz__slider {
   position: absolute;
@@ -53,7 +87,7 @@
   width: 3.2rem;
   height: 4.4rem;
   translate: -50% -35%;
-  background: linear-gradient(90deg, #f3f0ff, #b9b3d6);
+  background: linear-gradient(90deg, var(--cream), var(--sun));
   border: 3px solid var(--ink);
   border-radius: 0.8rem 0.8rem 1.6rem 1.6rem;
 }
@@ -114,7 +148,7 @@
   width: min(30rem, 88%);
   padding: 2.5rem 2rem;
   text-align: center;
-  background: var(--sun);
+  background: linear-gradient(135deg, var(--cream), var(--sun));
   border: 3px solid var(--ink);
   border-radius: 0.4rem;
   box-shadow: 0.8rem 0.8rem 0 var(--ink);
@@ -146,7 +180,9 @@
   height: 5rem;
   border-radius: 50%;
   background: var(--sun);
-  box-shadow: 0 0 0 0.6rem rgba(255, 194, 51, 0.3333333333), 0 0 3rem var(--sun);
+  box-shadow:
+    0 0 0 0.6rem rgba(173, 215, 246, 0.34),
+    0 0 3rem var(--sun);
   animation: oz-pulse 1.4s ease-in-out infinite alternate;
 }
 .glyph--1::before {
@@ -154,7 +190,11 @@
   height: 6.5rem;
   border: 3px solid var(--ink);
   border-radius: 0.4rem;
-  background: linear-gradient(var(--ink) 0 0) 1rem 1.2rem/60% 4px no-repeat, linear-gradient(var(--ink) 0 0) 1rem 2.6rem/80% 4px no-repeat, linear-gradient(var(--coral) 0 0) 1rem 4.2rem/40% 1.2rem no-repeat, #fff;
+  background:
+    linear-gradient(var(--ink) 0 0) 1rem 1.2rem/60% 4px no-repeat,
+    linear-gradient(var(--ink) 0 0) 1rem 2.6rem/80% 4px no-repeat,
+    linear-gradient(var(--coral) 0 0) 1rem 4.2rem/40% 1.2rem no-repeat,
+    var(--cream);
 }
 .glyph--2::before {
   width: 8rem;
@@ -166,7 +206,11 @@
 .glyph--3::before {
   width: 9rem;
   height: 7rem;
-  background: linear-gradient(var(--mint) 0 0) 0 100%/1.5rem 40% no-repeat, linear-gradient(var(--coral) 0 0) 2.5rem 100%/1.5rem 65% no-repeat, linear-gradient(var(--sun) 0 0) 5rem 100%/1.5rem 50% no-repeat, linear-gradient(var(--violet) 0 0) 7.5rem 100%/1.5rem 90% no-repeat;
+  background:
+    linear-gradient(var(--mint) 0 0) 0 100%/1.5rem 40% no-repeat,
+    linear-gradient(var(--coral) 0 0) 2.5rem 100%/1.5rem 65% no-repeat,
+    linear-gradient(var(--bright-blue) 0 0) 5rem 100%/1.5rem 50% no-repeat,
+    linear-gradient(var(--violet) 0 0) 7.5rem 100%/1.5rem 90% no-repeat;
 }
 .glyph--4::before {
   display: none;
