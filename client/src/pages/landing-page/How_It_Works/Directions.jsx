@@ -1,6 +1,6 @@
 import { NavLink, Outlet } from 'react-router-dom'
 import { BriefcaseBusiness, Ticket } from 'lucide-react'
-import '../../../styles/howItWorks.css'
+import './howItWorks.css'
 
 function Directions() {
   return (

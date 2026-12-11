@@ -2,8 +2,8 @@
   width: 100%;
   height: clamp(55px, 5.2vw, 72px);
   overflow: hidden;
-  background: #0b0b10;
-  color: #c77dff;
+  background: #009ffd;
+  color: #083d77;
 }
 
 .pogo-marquee__track {
@@ -39,7 +39,7 @@
   height: 0.28em;
   flex: 0 0 auto;
   border-radius: 50%;
-  background: #6f73d2;
+  background: #eaf6ff;
 }
 
 @keyframes pogo-marquee-scroll {
@@ -95,4 +95,3 @@
     display: none;
   }
 }
-

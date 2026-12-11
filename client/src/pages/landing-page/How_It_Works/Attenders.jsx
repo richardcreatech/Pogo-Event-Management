@@ -1,5 +1,5 @@
 import AttendeeAdventure from '../../../components/AttendeeAdventure'
-import '../../../styles/attenders.css'
+import './attenders.css'
 
 
 export default function Attenders() {

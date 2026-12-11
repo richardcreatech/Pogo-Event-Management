@@ -15,6 +15,7 @@ import {
   Users,
   Utensils,
 } from "lucide-react";
+import "./HeroEventTicket.css";
 
 // Safe lookup: only icons listed here can be rendered.
 // Add/remove names so they match the `icon` values in your heroImages.

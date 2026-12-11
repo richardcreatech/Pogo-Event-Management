@@ -52,7 +52,7 @@
   animation: oz-nudge 1.1s ease-in-out infinite alternate;
 }
 .oz {
-  /* the opening: a V that grows from the top, its tip riding the slider */
+
 }
 .oz__gap {
   position: absolute;
@@ -64,7 +64,7 @@
   clip-path: polygon(0 0, 100% 0, 100% var(--q), 50% var(--p), 0 var(--q));
 }
 .oz {
-  /* still-closed teeth below the slider: two interlocking columns */
+
 }
 .oz__teeth {
   position: absolute;
@@ -162,7 +162,6 @@
   font-size: 1.1rem;
 }
 
-/* little CSS illustrations, one per step */
 .glyph {
   height: 8rem;
   margin-top: 1.5rem;
@@ -243,7 +242,6 @@
   animation-delay: 0.4s;
 }
 
-/* no-motion / no-JS-scroll fallback: plain readable stack */
 .oz.is-static {
   height: auto;
 }
@@ -297,4 +295,4 @@
   to {
     translate: 0 -0.7rem;
   }
-}/*# sourceMappingURL=organizers.css.map */
+}

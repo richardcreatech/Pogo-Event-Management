@@ -1,5 +1,5 @@
 import OrganizerZipper from "../../../components/OrganizerZipper";
-import '../../../styles/organizers.css'
+import './organizers.css'
 
 
 export default function Organizers() {

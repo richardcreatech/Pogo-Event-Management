@@ -11,6 +11,8 @@ function Page_One() {
       {/* HERO SECTION */}
       <HeroSection />
 
+      <PogoMarqueeSection />
+
       {/* About / Introduction Section */}
       <IntroSection />
 
@@ -28,7 +30,6 @@ function Page_One() {
       {/* Call to Action Section */}
       <section id="home_pg_cta"></section>
 
-      <PogoMarqueeSection />
     </section>
   );
 }

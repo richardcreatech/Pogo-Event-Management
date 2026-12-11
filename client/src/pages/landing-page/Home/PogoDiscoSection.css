@@ -1,0 +1,404 @@
+#home_pg_disco {
+  --ink: #f5efff;
+  --blue: #c77dff;
+  --navy: #6a36a4;
+  --paper: #0b0b10;
+  --muted: #b8aec7;
+  --surface: #17131f;
+  --avatar: clamp(76px, 8.5vw, 112px);
+  --ball: clamp(250px, 31vw, 410px);
+  --card-w: min(260px, calc(100vw - 48px));
+
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: clamp(24px, 4vw, 56px) clamp(20px, 5vw, 72px)
+    calc(var(--wave-h) + clamp(32px, 5vw, 72px));
+  background-color: var(--paper);
+  background-image: radial-gradient(rgba(199, 125, 255, 0.12) 1.2px, transparent 1.7px);
+  background-size: 16px 16px;
+  color: var(--ink);
+}
+
+#home_pg_disco .disco_inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 1240px;
+  min-height: clamp(740px, 63vw, 880px);
+  margin: 0 auto;
+}
+
+#home_pg_disco .disco_wave {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: var(--wave-h);
+  pointer-events: none;
+}
+
+#home_pg_disco .disco_wave path {
+  fill: #c77dff;
+}
+
+#home_pg_disco .disco_inner > * {
+  grid-area: 1 / 1;
+}
+
+#home_pg_disco .disco_copy {
+  position: relative;
+  z-index: 1;
+  max-width: 330px;
+}
+
+#home_pg_disco .disco_copy_tr {
+  align-self: start;
+  justify-self: end;
+}
+
+#home_pg_disco .disco_copy_bl {
+  align-self: end;
+  justify-self: start;
+}
+
+#home_pg_disco .disco_copy span {
+  display: inline-block;
+  padding: 6px 13px;
+  border: 1.5px solid var(--blue);
+  border-radius: 999px;
+  font-family: "Bitcount Grid Double", system-ui, sans-serif;
+  font-size: 13px;
+  color: var(--navy);
+}
+
+#home_pg_disco .disco_copy h2 {
+  margin-top: 16px;
+  font-family: "BBH Bogle", sans-serif;
+  font-size: clamp(26px, 3.1vw, 40px);
+  font-weight: 400;
+  line-height: 1.18;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+#home_pg_disco .disco_copy h2 em {
+  font-style: normal;
+  padding: 0.02em 0.14em;
+  background: var(--blue);
+  color: #fff;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+#home_pg_disco .disco_copy p {
+  margin-top: 14px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+#home_pg_disco .disco_stage {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+#home_pg_disco .disco_pendant {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 2;
+  width: var(--ball);
+  margin-left: calc(var(--ball) / -2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#home_pg_disco .disco_rope,
+#home_pg_disco .pogo_rope {
+  display: block;
+  width: 3px;
+  background: repeating-linear-gradient(180deg, var(--ink) 0 4px, #6c5a77 4px 6px);
+}
+
+#home_pg_disco .disco_rope {
+  height: clamp(40px, 7vw, 90px);
+}
+
+#home_pg_disco .disco_ball {
+  position: relative;
+  width: var(--ball);
+  height: var(--ball);
+  margin-top: calc(var(--ball) * -0.04);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+#home_pg_disco .disco_ball.is-ready {
+  opacity: 1;
+}
+
+#home_pg_disco .disco_ball canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(8px 10px 0 rgba(199, 125, 255, 0.2));
+}
+
+#home_pg_disco .pogo_char {
+  position: absolute;
+  top: 0;
+  left: var(--x);
+  z-index: 1;
+  width: var(--avatar);
+  margin-left: calc(var(--avatar) / -2);
+  transform-origin: 50% 0;
+}
+
+#home_pg_disco .pogo_char.is-open {
+  z-index: 4;
+}
+
+#home_pg_disco .pogo_char_swing {
+  transform-origin: 50% 0;
+  animation: pogo-sway 4.8s ease-in-out infinite alternate;
+  animation-delay: var(--delay);
+}
+
+@keyframes pogo-sway {
+  from {
+    transform: rotate(-2.2deg);
+  }
+  to {
+    transform: rotate(2.2deg);
+  }
+}
+
+#home_pg_disco .pogo_rope {
+  height: var(--rope);
+  margin: 0 auto;
+}
+
+#home_pg_disco .pogo_avatar {
+  position: relative;
+  display: block;
+  width: var(--avatar);
+  height: var(--avatar);
+  margin-top: -2px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1.3);
+}
+
+#home_pg_disco .pogo_avatar svg,
+#home_pg_disco .pogo_avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: drop-shadow(4px 4px 0 rgba(199, 125, 255, 0.25));
+  transition: filter 0.3s ease;
+}
+
+#home_pg_disco .pogo_avatar:hover,
+#home_pg_disco .pogo_char.is-open .pogo_avatar {
+  transform: scale(1.08) rotate(-4deg);
+}
+
+#home_pg_disco .pogo_char.is-open .pogo_avatar svg,
+#home_pg_disco .pogo_char.is-open .pogo_avatar img {
+  filter: drop-shadow(0 0 0 var(--blue)) drop-shadow(5px 5px 0 var(--blue));
+}
+
+#home_pg_disco .pogo_avatar:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 5px;
+  border-radius: 50%;
+}
+
+#home_pg_disco .pogo_tag {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 3px 9px;
+  border-radius: 3px;
+  background: var(--ink);
+  color: #fff;
+  font-family: "Bitcount Grid Double", system-ui, sans-serif;
+  font-size: 12px;
+  white-space: nowrap;
+  transition: background 0.25s ease;
+}
+
+#home_pg_disco .pogo_char.is-open .pogo_tag {
+  background: var(--blue);
+}
+
+#home_pg_disco .pogo_card {
+  --tilt: -1.5deg;
+  position: absolute;
+  top: calc(var(--rope) + var(--avatar) + 40px);
+  z-index: 6;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  width: var(--card-w);
+  padding: 16px 14px 14px;
+  border: 2px solid var(--blue);
+  border-radius: 6px;
+  background: var(--surface);
+  box-shadow: 6px 6px 0 var(--navy);
+  pointer-events: auto;
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px) scale(0.94) rotate(var(--tilt));
+  transform-origin: top center;
+  transition: opacity 0.25s ease,
+    transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.25), visibility 0s linear 0.35s;
+}
+
+#home_pg_disco .pogo_card.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1) rotate(var(--tilt));
+  transition-delay: 0s;
+}
+
+#home_pg_disco .pogo_card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -44px;
+  height: 44px;
+}
+
+#home_pg_disco .pogo_card--start {
+  left: calc(var(--avatar) / 2 - 40px);
+}
+
+#home_pg_disco .pogo_card--end {
+  right: calc(var(--avatar) / 2 - 40px);
+  --tilt: 1.5deg;
+}
+
+#home_pg_disco .pogo_card_tape {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 56px;
+  height: 18px;
+  background: rgba(199, 125, 255, 0.75);
+  transform: translateX(-50%) rotate(-3deg);
+}
+
+#home_pg_disco .pogo_card_portrait {
+  flex: none;
+  width: 58px;
+  height: 58px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: #25202d;
+  overflow: hidden;
+}
+
+#home_pg_disco .pogo_card_portrait svg,
+#home_pg_disco .pogo_card_portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#home_pg_disco .pogo_card_label {
+  font-family: "Bitcount Grid Double", system-ui, sans-serif;
+  font-size: 11px;
+  color: var(--blue);
+}
+
+#home_pg_disco .pogo_card h3 {
+  margin-top: 2px;
+  font-family: "BBH Bogle", sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+#home_pg_disco .pogo_card_text {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+@media (max-width: 1100px) {
+  #home_pg_disco {
+    --ball: clamp(240px, 30vw, 330px);
+  }
+  #home_pg_disco .disco_copy {
+    max-width: 280px;
+  }
+}
+
+@media (max-width: 820px) {
+  #home_pg_disco {
+    --avatar: 72px;
+    --ball: min(230px, 62vw);
+    --card-w: min(240px, calc(100vw - 48px));
+  }
+
+  #home_pg_disco .disco_inner {
+    min-height: 0;
+    gap: 28px;
+  }
+
+  #home_pg_disco .disco_inner > * {
+    grid-area: auto;
+  }
+
+  #home_pg_disco .disco_copy_tr,
+  #home_pg_disco .disco_copy_bl {
+    align-self: start;
+    justify-self: start;
+    max-width: 420px;
+  }
+
+  #home_pg_disco .disco_stage {
+    height: clamp(560px, 150vw, 660px);
+  }
+
+  #home_pg_disco .pogo_char {
+    left: var(--mx);
+  }
+
+  #home_pg_disco .pogo_rope {
+    height: var(--mrope);
+  }
+
+  #home_pg_disco .pogo_card {
+    top: calc(var(--mrope) + var(--avatar) + 40px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #home_pg_disco .pogo_char_swing {
+    animation: none;
+  }
+  #home_pg_disco *,
+  #home_pg_disco *::before {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}

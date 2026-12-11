@@ -89,7 +89,7 @@
   background: radial-gradient(circle at 50% 70%, #fff, #fff6c8 50%, #fff);
 }
 .adv {
-  /* Scene 4 */
+
 }
 .adv__disc {
   position: absolute;
@@ -158,7 +158,6 @@
   background: repeating-linear-gradient(90deg, var(--sun) 0 3rem, rgba(0, 0, 0, 0) 3rem 6rem);
 }
 
-/* The car: body + cabin (pseudo) + window (pseudo) + 2 spinning wheels */
 .car {
   position: absolute;
   z-index: 2;
@@ -226,7 +225,6 @@
   right: 1.2rem;
 }
 
-/* Ticket */
 .ticket {
   position: absolute;
   left: 62vw;
@@ -258,7 +256,6 @@
   margin-left: 28%;
 }
 
-/* Door */
 .door {
   position: absolute;
   left: 125vw;
@@ -301,7 +298,6 @@
   background: var(--sun);
 }
 
-/* Pip, the character */
 .hero {
   --fur: #ffb48a;
   position: absolute;
@@ -460,7 +456,6 @@
   animation: adv-zzz 2s ease-in infinite;
 }
 
-/* reduced motion: just show the destination */
 .adv.is-static {
   height: auto;
 }
@@ -560,4 +555,4 @@
   to {
     translate: -40% 0;
   }
-}/*# sourceMappingURL=attenders.css.map */
+}

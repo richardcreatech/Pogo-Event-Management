@@ -3,6 +3,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { RealityScene, DreamScene, SceneDefs } from "./DreamScenes";
 import { ARTWORK, COPY, HEAD } from "./dreamData";
+import "./DreamRealitySection.css";
 
 gsap.registerPlugin(ScrollTrigger);
 

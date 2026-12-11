@@ -4,6 +4,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import DiscoBallAnimation from "./DiscoBallAnimation";
 import PogoCharacter from "./PogoCharacter";
 import { CHARACTERS, COPY, DISCO_BALL } from "./discoData";
+import "./PogoDiscoSection.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
