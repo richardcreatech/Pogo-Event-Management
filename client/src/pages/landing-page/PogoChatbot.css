@@ -1,6 +1,6 @@
 .pogo-chatbot {
   --chat-bg: #0b0b10;
-  --chat-surface: #17131f;
+  --chat-surface: #141a20;
   --chat-border: #000;
   --chat-accent: #009ffd;
   --chat-text: #fff;
@@ -173,7 +173,7 @@
   overflow-y: auto;
   padding: 17px 14px;
   overscroll-behavior: contain;
-  scrollbar-color: #51425f transparent;
+  scrollbar-color: #17618a transparent;
   scrollbar-width: thin;
 }
 

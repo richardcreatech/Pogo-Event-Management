@@ -1,0 +1,106 @@
+#how_it_works_pg {
+  --cream: #fff3dc;
+  --ink: #1d1a2f;
+  --coral: #ff5a4e;
+  --mint: #2fd4ab;
+  --sun: #ffc233;
+  --violet: #6a4cff;
+  --display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  font-family: "DM Sans", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--cream);
+}
+#how_it_works_pg #work_for_who {
+  position: fixed;
+  z-index: 100;
+  left: 1rem;
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  width: fit-content;
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.65rem;
+  background: var(--ink);
+  border: 2px solid rgba(255, 243, 220, 0.18);
+  border-radius: 12px;
+  box-shadow: 0.35rem 0.35rem 0 var(--coral), 0 12px 28px rgba(29, 26, 47, 0.22);
+}
+#how_it_works_pg .work_for_who__title {
+  padding: 0 0.35rem;
+  color: var(--sun);
+  font: 800 0.68rem/1 var(--display);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+#how_it_works_pg .work_for_who__links {
+  display: flex;
+  gap: 0.35rem;
+}
+#how_it_works_pg .work_for_who__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.25rem;
+  color: var(--cream);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.78rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+#how_it_works_pg .work_for_who__links a:hover,
+#how_it_works_pg .work_for_who__links a:focus-visible {
+  background: var(--cream);
+  color: var(--ink);
+  outline: none;
+  transform: translateY(-1px);
+}
+#how_it_works_pg .work_for_who__links a.active {
+  background: var(--coral);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+@media (max-width: 768px) {
+  #how_it_works_pg #work_for_who {
+    left: 0.75rem;
+    bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  #how_it_works_pg .work_for_who__links a {
+    min-height: 2.1rem;
+    padding: 0.5rem 0.6rem;
+  }
+
+  #how_it_works_pg .work_for_who__links a span {
+    display: none;
+  }
+
+  #how_it_works_pg .work_for_who__links a {
+    width: 2.1rem;
+    justify-content: center;
+  }
+}
+#how_it_works_pg .btn {
+  display: inline-block;
+  padding: 1rem 1.8rem;
+  background: var(--ink);
+  color: var(--cream);
+  font: 700 1.1rem var(--display);
+  border-radius: 0.4rem;
+  text-decoration: none;
+  box-shadow: 0.35rem 0.35rem 0 var(--coral);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+#how_it_works_pg .btn:hover, #how_it_works_pg .btn:focus-visible {
+  transform: translate(-0.15rem, -0.15rem);
+  box-shadow: 0.5rem 0.5rem 0 var(--coral);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #how_it_works_pg * {
+    animation: none !important;
+    transition: none !important;
+  }
+}/*# sourceMappingURL=howItWorks.css.map */

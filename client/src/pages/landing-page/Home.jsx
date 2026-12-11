@@ -1,4 +1,3 @@
-
 import logo from "../../assets/my_logo.png";
 import { Link, Outlet } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
@@ -82,12 +81,25 @@ function Home() {
     if (!header) return undefined;
 
     navAnimationRef.current?.kill();
+    const isMobile = window.matchMedia("(max-width: 768px)").matches;
 
     if (!isFloating) {
       gsap.set(header, { clearProps: "transform,opacity,visibility" });
       hasAnimatedNavRef.current = false;
       navAnimationRef.current = null;
       return undefined;
+    }
+
+    if (isMobile) {
+      gsap.set(header, { clearProps: "transform" });
+      navAnimationRef.current = gsap.to(header, {
+        autoAlpha: isReturning ? 0 : 1,
+        duration: isReturning ? 0.22 : 0.3,
+        ease: isReturning ? "power2.in" : "power2.out",
+      });
+      return () => {
+        navAnimationRef.current?.kill();
+      };
     }
 
     if (isReturning || hasAnimatedNavRef.current) {
@@ -137,14 +149,18 @@ function Home() {
           </Link>
 
           {/* Navigation */}
-          <nav id="lnd_pg_nav" className={menuOpen ? "open" : ""}>
+          <nav
+            id="lnd_pg_nav"
+            className={menuOpen ? "open" : ""}
+            aria-label="Primary navigation"
+          >
             <ul>
               <li>
                 <Link to="/" onClick={closeMenu}>Home</Link>
               </li>
 
               <li>
-                <Link to="/events" onClick={closeMenu}>Events</Link>
+                <Link to="/how_it_works" onClick={closeMenu}>How It Works</Link>
               </li>
 
               <li>
@@ -173,6 +189,7 @@ function Home() {
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
+            aria-controls="lnd_pg_nav"
           >
             {menuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>

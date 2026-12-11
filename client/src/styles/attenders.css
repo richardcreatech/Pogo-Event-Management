@@ -1,0 +1,563 @@
+.adv {
+  --wake: 0;
+  --walk: 0;
+  --found: 0;
+  --door: 0;
+  --enter: 0;
+  --flash: 0;
+  --s1: 1;
+  --s2: 0;
+  position: relative;
+  height: 800vh;
+}
+.adv__stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(#241a63, #6a4cff 58%, #ff9a8a);
+}
+.adv__moon {
+  position: absolute;
+  right: 10vw;
+  top: 9%;
+  width: 5rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--cream);
+  box-shadow: inset -1.1rem -0.3rem 0 #e8d6b0, 0 0 3rem rgba(255, 255, 255, 0.4);
+  opacity: calc(1 - var(--wake) * 0.5);
+}
+.adv__stars {
+  position: absolute;
+  inset: 0 0 40%;
+  opacity: calc(1 - var(--wake) * 0.5);
+  animation: adv-twinkle 3s ease-in-out infinite alternate;
+  background: radial-gradient(#fff 1px, rgba(0, 0, 0, 0) 1.5px) 0 0/70px 70px, radial-gradient(rgba(255, 255, 255, 0.6) 1px, rgba(0, 0, 0, 0) 1.5px) 35px 35px/110px 110px;
+}
+.adv__world {
+  position: absolute;
+  inset: 0;
+  width: 200vw;
+  translate: calc(var(--walk) * -100vw) 0;
+}
+.adv__ground {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 28%;
+  background: #241a63;
+  border-top: 0.5rem solid var(--mint);
+}
+.adv__ground::before {
+  content: "";
+  position: absolute;
+  inset: -3.2rem 0 auto;
+  height: 2.7rem;
+  background: radial-gradient(circle at 50% 100%, #3a2a9c 0 60%, rgba(0, 0, 0, 0) 61%) 0 0/9rem 100% repeat-x;
+}
+.adv__copy {
+  position: absolute;
+  left: 50%;
+  top: 14%;
+  translate: -50% 0;
+  width: min(36rem, 90%);
+  text-align: center;
+  color: var(--cream);
+  pointer-events: none;
+}
+.adv__copy h2 {
+  font: 900 clamp(2rem, 7vw, 4rem)/1.05 var(--display);
+}
+.adv__copy p {
+  margin-top: 0.8rem;
+  font-size: 1.1rem;
+}
+.adv__copy--a {
+  opacity: var(--s1);
+}
+.adv__copy--b {
+  opacity: var(--s2);
+}
+.adv__flash {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+  opacity: var(--flash);
+  background: radial-gradient(circle at 50% 70%, #fff, #fff6c8 50%, #fff);
+}
+.adv {
+  /* Scene 4 */
+}
+.adv__disc {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  visibility: hidden;
+  opacity: 0;
+  overflow: hidden;
+  text-align: center;
+  background: linear-gradient(#ffd27a, #ff8a7a 60%, var(--coral));
+}
+
+.disc__copy {
+  position: relative;
+  z-index: 2;
+  padding: 13vh 1rem 0;
+}
+.disc__copy h2 {
+  font: 900 clamp(2.2rem, 7vw, 4.5rem)/1 var(--display);
+}
+.disc__copy p {
+  margin: 1rem 0 1.6rem;
+  font-size: 1.15rem;
+}
+
+.disc__sun {
+  position: absolute;
+  left: 50%;
+  bottom: 34%;
+  width: min(40vw, 15rem);
+  aspect-ratio: 1;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: var(--cream);
+  box-shadow: 0 0 6rem rgba(255, 255, 255, 0.6);
+}
+
+.disc__hills {
+  position: absolute;
+  inset: auto 0 22% 0;
+  height: 30%;
+  animation: adv-scroll 14s linear infinite;
+  background: radial-gradient(ellipse 12rem 100% at 50% 100%, #6a4cff 98%, rgba(0, 0, 0, 0)) 0 100%/20rem 100% repeat-x;
+}
+.disc__hills--far {
+  height: 40%;
+  opacity: 0.55;
+  animation-duration: 30s;
+  background: radial-gradient(ellipse 16rem 100% at 50% 100%, #b46bff 98%, rgba(0, 0, 0, 0)) 0 100%/28rem 100% repeat-x;
+}
+
+.disc__road {
+  position: absolute;
+  inset: auto 0 0;
+  height: 24%;
+  background: var(--ink);
+}
+.disc__road::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 0.4rem;
+  animation: adv-road 0.7s linear infinite;
+  background: repeating-linear-gradient(90deg, var(--sun) 0 3rem, rgba(0, 0, 0, 0) 3rem 6rem);
+}
+
+/* The car: body + cabin (pseudo) + window (pseudo) + 2 spinning wheels */
+.car {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: calc(24% - 0.3rem);
+  width: 11rem;
+  height: 5rem;
+  translate: -50% 0;
+  animation: adv-cruise 5s ease-in-out infinite alternate;
+}
+.car__body {
+  position: absolute;
+  inset: 1.7rem 0 0.9rem;
+  background: var(--coral);
+  border: 3px solid var(--ink);
+  border-radius: 1.4rem 2rem 0.8rem 0.8rem;
+  animation: adv-bounce 0.35s ease-in-out infinite alternate;
+}
+.car__body::before {
+  content: "";
+  position: absolute;
+  left: 2.2rem;
+  top: -1.9rem;
+  width: 5.6rem;
+  height: 1.9rem;
+  background: var(--coral);
+  border: 3px solid var(--ink);
+  border-bottom: 0;
+  border-radius: 1.4rem 1.8rem 0 0;
+}
+.car__body::after {
+  content: "";
+  position: absolute;
+  left: 2.9rem;
+  top: -1.3rem;
+  width: 4.2rem;
+  height: 1.2rem;
+  background: #bdeaff;
+  border-radius: 0.8rem 0.9rem 0 0;
+}
+.car__light {
+  position: absolute;
+  right: -0.3rem;
+  top: 0.5rem;
+  width: 1rem;
+  height: 0.8rem;
+  background: var(--sun);
+  border-radius: 0.3rem;
+  box-shadow: 1.5rem 0 2rem 0.4rem rgba(255, 194, 51, 0.6);
+}
+.car__wheel {
+  position: absolute;
+  bottom: 0;
+  width: 2.6rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 0.5rem solid var(--ink);
+  animation: adv-spin 0.45s linear infinite;
+  background: conic-gradient(#ccc 0 12%, var(--ink) 0 25%, #ccc 0 37%, var(--ink) 0 50%, #ccc 0 62%, var(--ink) 0 75%, #ccc 0 87%, var(--ink) 0);
+}
+.car__wheel--l {
+  left: 1.1rem;
+}
+.car__wheel--r {
+  right: 1.2rem;
+}
+
+/* Ticket */
+.ticket {
+  position: absolute;
+  left: 62vw;
+  bottom: 30%;
+  width: 8rem;
+  height: 4.4rem;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(120deg, var(--sun), var(--coral));
+  font: 900 1rem/1 var(--display);
+  color: var(--ink);
+  text-align: center;
+  -webkit-mask: radial-gradient(circle 0.6rem at 0 50%, rgba(0, 0, 0, 0) 98%, #000) left/51% 100% no-repeat, radial-gradient(circle 0.6rem at 100% 50%, rgba(0, 0, 0, 0) 98%, #000) right/51% 100% no-repeat;
+  mask: radial-gradient(circle 0.6rem at 0 50%, rgba(0, 0, 0, 0) 98%, #000) left/51% 100% no-repeat, radial-gradient(circle 0.6rem at 100% 50%, rgba(0, 0, 0, 0) 98%, #000) right/51% 100% no-repeat;
+  filter: drop-shadow(0 0 calc(0.4rem + var(--found) * 1.6rem) var(--sun));
+  transform: translate(calc(max(0, var(--walk) - 0.5) * 100vw + var(--door) * 16vw), calc(var(--found) * -9rem)) rotate(-8deg);
+  opacity: calc(1 - var(--door));
+  animation: adv-float 1.4s ease-in-out infinite alternate;
+}
+.ticket::before {
+  content: "";
+  position: absolute;
+  left: 28%;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  border-left: 2px dashed var(--ink);
+}
+.ticket span {
+  margin-left: 28%;
+}
+
+/* Door */
+.door {
+  position: absolute;
+  left: 125vw;
+  bottom: calc(28% - 0.4rem);
+  width: 9rem;
+  height: 14rem;
+}
+.door__glow {
+  position: absolute;
+  inset: -4rem;
+  background: radial-gradient(circle, #fff6c8, rgba(47, 212, 171, 0.5333333333) 45%, rgba(0, 0, 0, 0) 70%);
+  opacity: calc(0.15 + var(--found) * 0.35 + var(--door) * 0.5);
+  animation: adv-glow 1.6s ease-in-out infinite alternate;
+}
+.door__frame {
+  position: absolute;
+  inset: 0;
+  perspective: 50rem;
+  border: 0.6rem solid var(--ink);
+  border-radius: 50% 50% 0 0/38% 38% 0 0;
+  background: linear-gradient(#fff, #fff6c8 45%, var(--mint));
+  box-shadow: 0 0 calc(1rem + var(--door) * 6rem) var(--mint);
+}
+.door__panel {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  transform-origin: 0 50%;
+  transform: rotateY(calc(var(--door) * -105deg));
+  background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.5333333333) 0 0.2rem, rgba(0, 0, 0, 0) 0.25rem) 0 0/2rem 2rem, linear-gradient(135deg, var(--violet), #4a2fc2);
+}
+.door__panel::after {
+  content: "";
+  position: absolute;
+  right: 0.8rem;
+  top: 55%;
+  width: 1rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--sun);
+}
+
+/* Pip, the character */
+.hero {
+  --fur: #ffb48a;
+  position: absolute;
+  z-index: 4;
+  left: 12vw;
+  bottom: calc(28% - 0.5rem);
+  width: 6rem;
+  height: 7.5rem;
+  transform-origin: 50% 100%;
+  transform: translateX(calc(var(--enter) * 14vw + (1 - var(--wake)) * 3rem)) rotate(calc((1 - var(--wake)) * -84deg)) scale(calc(1 - var(--enter) * 0.75));
+  opacity: calc(1 - var(--enter));
+}
+.hero__bob {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 100%;
+  animation: adv-breathe 3s ease-in-out infinite;
+}
+.hero__body {
+  position: absolute;
+  left: 1rem;
+  bottom: 1.4rem;
+  width: 4rem;
+  height: 3.4rem;
+  background: var(--violet);
+  border-radius: 1.6rem 1.6rem 1rem 1rem;
+}
+.hero__body::after {
+  content: "";
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  top: 1rem;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.2509803922);
+  border-radius: 1rem 1rem 0 0;
+}
+.hero__head {
+  position: absolute;
+  left: -0.6rem;
+  bottom: 2.3rem;
+  width: 5.2rem;
+  height: 4.2rem;
+  background: var(--fur);
+  border-radius: 50% 50% 46% 46%;
+}
+.hero__ear {
+  position: absolute;
+  top: -0.8rem;
+  width: 1.5rem;
+  height: 1.7rem;
+  background: var(--fur);
+  border-radius: 50% 50% 0 0;
+}
+.hero__ear--l {
+  left: 0.3rem;
+  rotate: -18deg;
+}
+.hero__ear--r {
+  right: 0.3rem;
+  rotate: 18deg;
+}
+.hero__eye {
+  position: absolute;
+  top: 1.4rem;
+  width: 1.1rem;
+  height: 1.2rem;
+  background: #fff;
+  border-radius: 50%;
+  overflow: hidden;
+  animation: adv-blink 4s infinite;
+}
+.hero__eye--l {
+  left: 1rem;
+}
+.hero__eye--r {
+  right: 1rem;
+}
+.hero__eye::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  height: max(0%, (1 - var(--wake) * 1.4) * 100%);
+  background: var(--fur);
+}
+.hero__eye::after {
+  content: "";
+  position: absolute;
+  left: 30%;
+  top: 35%;
+  width: 0.55rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--ink);
+  animation: adv-look 5s ease-in-out infinite;
+}
+.hero__cheek {
+  position: absolute;
+  left: 0.5rem;
+  top: 2.5rem;
+  width: 0.9rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: #ff7a8a;
+  box-shadow: 3.3rem 0 0 #ff7a8a;
+}
+.hero__mouth {
+  position: absolute;
+  left: 50%;
+  top: 2.8rem;
+  width: 0.7rem;
+  height: calc(0.15rem + var(--wake) * 0.55rem);
+  margin-left: -0.35rem;
+  background: #7a2a2a;
+  border-radius: 0 0 1rem 1rem;
+}
+.hero__arm {
+  position: absolute;
+  top: 0.5rem;
+  width: 0.9rem;
+  height: 2.6rem;
+  background: var(--fur);
+  border-radius: 1rem;
+  transform-origin: 50% 0.5rem;
+}
+.hero__arm--l {
+  left: -0.7rem;
+  rotate: calc(sin(var(--wake) * 180deg) * 150deg + 12deg);
+}
+.hero__arm--r {
+  right: -0.7rem;
+  rotate: calc(sin(var(--wake) * 180deg) * -150deg - 12deg);
+}
+.hero__leg {
+  position: absolute;
+  bottom: -1rem;
+  width: 1.1rem;
+  height: 1.5rem;
+  background: var(--fur);
+  border-radius: 0.5rem;
+}
+.hero__leg--l {
+  left: 0.7rem;
+}
+.hero__leg--r {
+  right: 0.7rem;
+}
+.hero__zzz {
+  position: absolute;
+  top: -1rem;
+  right: -1.5rem;
+  font: 900 1.6rem var(--display);
+  color: var(--cream);
+  opacity: max(0, 1 - var(--wake) * 3);
+  animation: adv-zzz 2s ease-in infinite;
+}
+
+/* reduced motion: just show the destination */
+.adv.is-static {
+  height: auto;
+}
+.adv.is-static .adv__stage {
+  position: relative;
+  height: auto;
+  min-height: 100vh;
+}
+.adv.is-static .adv__world,
+.adv.is-static .hero,
+.adv.is-static .adv__copy,
+.adv.is-static .adv__moon,
+.adv.is-static .adv__stars,
+.adv.is-static .adv__flash {
+  display: none;
+}
+.adv.is-static .adv__disc {
+  position: relative;
+  min-height: 100vh;
+  visibility: visible;
+  opacity: 1;
+}
+
+@keyframes adv-twinkle {
+  to {
+    opacity: 0.4;
+  }
+}
+@keyframes adv-breathe {
+  50% {
+    scale: 1 1.04;
+  }
+}
+@keyframes adv-blink {
+  0%, 94%, 100% {
+    scale: 1 1;
+  }
+  97% {
+    scale: 1 0.1;
+  }
+}
+@keyframes adv-look {
+  0%, 100% {
+    translate: 0 0;
+  }
+  30% {
+    translate: 0.25rem 0;
+  }
+  65% {
+    translate: -0.15rem 0.1rem;
+  }
+}
+@keyframes adv-zzz {
+  from {
+    translate: 0 0;
+    opacity: 0.9;
+  }
+  to {
+    translate: 1rem -2rem;
+    opacity: 0;
+  }
+}
+@keyframes adv-float {
+  to {
+    translate: 0 -0.6rem;
+  }
+}
+@keyframes adv-glow {
+  to {
+    scale: 1.1;
+  }
+}
+@keyframes adv-scroll {
+  to {
+    background-position-x: -20rem;
+  }
+}
+@keyframes adv-road {
+  to {
+    background-position-x: -6rem;
+  }
+}
+@keyframes adv-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes adv-bounce {
+  to {
+    translate: 0 -0.25rem;
+  }
+}
+@keyframes adv-cruise {
+  from {
+    translate: -60% 0;
+  }
+  to {
+    translate: -40% 0;
+  }
+}/*# sourceMappingURL=attenders.css.map */
