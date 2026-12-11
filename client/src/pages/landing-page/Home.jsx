@@ -25,6 +25,9 @@ function Home() {
       const hasPassedHero = hero.getBoundingClientRect().bottom <= 0;
 
       if (hasPassedHero) {
+        if (window.matchMedia("(min-width: 769px)").matches) {
+          setMenuOpen(false);
+        }
         if (returnTimerRef.current !== null) {
           window.clearTimeout(returnTimerRef.current);
           returnTimerRef.current = null;
@@ -50,6 +53,7 @@ function Home() {
       if (floatingRef.current && !returningRef.current) {
         returningRef.current = true;
         setIsReturning(true);
+        setMenuOpen(false);
         returnTimerRef.current = window.setTimeout(() => {
           floatingRef.current = false;
           returningRef.current = false;
@@ -130,6 +134,17 @@ function Home() {
     };
   }, [isFloating, isReturning]);
 
+  useEffect(() => {
+    if (!isFloating || !menuOpen) return undefined;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [isFloating, menuOpen]);
+
   return (
     <main id="lnd_pge">
       <div id="home_pg" className={isFloating ? "is-nav-floating" : ""}>
@@ -189,12 +204,36 @@ function Home() {
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
-            aria-controls="lnd_pg_nav"
+            aria-controls={isFloating ? "mobile_nav_curtain" : "lnd_pg_nav"}
           >
             {menuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
 
         </header>
+
+        {isFloating && (
+          <div
+            id="mobile_nav_curtain"
+            className={menuOpen ? "open" : ""}
+            aria-hidden={!menuOpen}
+          >
+            <nav className="mobile_curtain__nav" aria-label="Primary navigation">
+              <div className="mobile_curtain__eyebrow">Navigate Pogo</div>
+              <ul>
+                <li>
+                  <Link to="/" onClick={closeMenu}>Home</Link>
+                </li>
+                <li>
+                  <Link to="/how_it_works" onClick={closeMenu}>How It Works</Link>
+                </li>
+                <li>
+                  <Link to="/about" onClick={closeMenu}>About</Link>
+                </li>
+              </ul>
+              <button className="mobile_curtain__waitlist">Join the Waitlist</button>
+            </nav>
+          </div>
+        )}
 
         <Outlet />
       </div>
