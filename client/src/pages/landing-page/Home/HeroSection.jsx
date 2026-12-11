@@ -3,6 +3,7 @@ import heroImages from "../../../data/images";
 
 function HeroSection() {
   const [activeImage, setActiveImage] = useState(0);
+  const [previousImage, setPreviousImage] = useState(null);
 
   useEffect(() => {
     heroImages.forEach(({ src }) => {
@@ -18,7 +19,10 @@ function HeroSection() {
     }
 
     const intervalId = window.setInterval(() => {
-      setActiveImage((current) => (current + 1) % heroImages.length);
+      setActiveImage((current) => {
+        setPreviousImage(current);
+        return (current + 1) % heroImages.length;
+      });
     }, 6500);
 
     return () => window.clearInterval(intervalId);
@@ -29,13 +33,20 @@ function HeroSection() {
       <div className="hero_slideshow" aria-hidden="true">
         {heroImages.map((image, index) => (
           <div
-            className={`hero_slide${index === activeImage ? " is-active" : ""}`}
+            className={[
+              "hero_slide",
+              index === activeImage ? "is-active" : "",
+              index === previousImage ? "is-exiting" : "",
+            ].filter(Boolean).join(" ")}
             key={image.src}
-            style={{
-              backgroundImage: `url("${image.src}")`,
-              backgroundPosition: image.position,
-            }}
-          />
+          >
+            <img
+              src={image.src}
+              alt=""
+              draggable="false"
+              style={{ objectPosition: image.position || "50% 50%" }}
+            />
+          </div>
         ))}
       </div>
       <div className="hero_light_overlay" aria-hidden="true" />
