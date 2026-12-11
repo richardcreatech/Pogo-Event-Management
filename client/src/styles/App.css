@@ -694,8 +694,10 @@ body {
 #home_pg_intro {
   position: relative;
   width: 100%;
+  z-index: 2;
   overflow: hidden; /* no horizontal scroll from waves or transforms */
   isolation: isolate;
+  margin-top: calc(var(--wave-h) * -0.32);
 
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
