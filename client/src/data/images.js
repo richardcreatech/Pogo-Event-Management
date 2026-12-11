@@ -1,26 +1,26 @@
 const heroImages = [
   {
-    src: "https://images.unsplash.com/photo-1530103862676-de8c9de12cff?auto=format&fit=crop&w=1920&q=85",
+    src: "https://i.pinimg.com/736x/dc/a6/7b/dca67b289c877d6a1d88c29d02dc373e.jpg",
     position: "50% 50%",
   },
   {
-    src: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1920&q=85",
+    src: "https://i.pinimg.com/1200x/ac/21/f8/ac21f8789e1986cd68c9a63321795f87.jpg",
     position: "50% 50%",
   },
   {
-    src: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1920&q=85",
+    src: "https://i.pinimg.com/736x/f7/51/c9/f751c92249f62127247cd0681cb74f7e.jpg",
     position: "50% 50%",
   },
   {
-    src: "https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=1920&q=85",
+    src: "https://i.pinimg.com/736x/b2/6a/a9/b26aa9ceabaf5eaef31c9ac52cde6302.jpg",
     position: "50% 50%",
   },
   {
-    src: "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1920&q=85",
+    src: "https://i.pinimg.com/1200x/28/c4/aa/28c4aa657443f8b8eecbc41c99575683.jpg",
     position: "50% 50%",
   },
   {
-    src: "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1920&q=85",
+    src: "https://i.pinimg.com/1200x/91/1d/29/911d293d44a470742b721ed8d8860ff5.jpg",
     position: "50% 50%",
   },
 ];
