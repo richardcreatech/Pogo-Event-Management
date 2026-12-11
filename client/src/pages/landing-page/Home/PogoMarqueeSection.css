@@ -96,6 +96,3 @@
   }
 }
 
-#home_pg.is-nav-floating:has(.pogo-marquee) {
-  padding-bottom: 0;
-}

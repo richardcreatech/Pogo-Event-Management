@@ -1,11 +1,12 @@
 import logo from "../../assets/my_logo.png";
-import { Link, Outlet } from "react-router-dom";
+import { Link, Outlet, useLocation } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { gsap } from "gsap";
 import PogoChatbot from "./PogoChatbot";
 
 function Home() {
+  const { pathname } = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const [isFloating, setIsFloating] = useState(false);
   const [isReturning, setIsReturning] = useState(false);
@@ -19,7 +20,23 @@ function Home() {
 
   useEffect(() => {
     const hero = document.getElementById("home_pg_hero");
-    if (!hero) return undefined;
+    if (!hero) {
+      floatingRef.current = false;
+      returningRef.current = false;
+      if (returnTimerRef.current !== null) {
+        window.clearTimeout(returnTimerRef.current);
+        returnTimerRef.current = null;
+      }
+      queueMicrotask(() => {
+        setIsFloating(false);
+        setIsReturning(false);
+        setMenuOpen(false);
+      });
+      document
+        .getElementById("home_pg")
+        ?.style.removeProperty("--home-header-height");
+      return undefined;
+    }
 
     const syncNavigation = () => {
       const hasPassedHero = hero.getBoundingClientRect().bottom <= 0;
@@ -78,7 +95,7 @@ function Home() {
         .getElementById("home_pg")
         ?.style.removeProperty("--home-header-height");
     };
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     const header = document.getElementById("lnd_pg_header");

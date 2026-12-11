@@ -211,7 +211,6 @@ body {
 
 #home_pg.is-nav-floating {
   padding-top: var(--home-header-height, 0px);
-  padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
 }
 
 #home_pg #lnd_pg_header.is-floating {
@@ -294,10 +293,6 @@ body {
 }
 
 @media (max-width: 768px) {
-  #home_pg.is-nav-floating {
-    padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
-  }
-
   #home_pg #lnd_pg_header.is-floating {
     left: 50%;
     transform: translateX(-50%);
