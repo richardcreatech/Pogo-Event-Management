@@ -49,7 +49,7 @@ export default function AttendeeAdventure() {
       to({ "--door": 1 }, 1, 5.6); // ticket activates door
       to({ "--enter": 1 }, 0.6, 6.4);
       to({ "--flash": 1 }, 0.4, 6.6);
-      tl.to(".adv__disc", { autoAlpha: 1, duration: 0.35 }, 7); // Scene 4
+      tl.to(".adv__disc", { autoAlpha: 1, duration: 0.05 }, 7); // Scene 4
       to({ "--flash": 0 }, 0.6, 7.1);
     }, el);
     return () => ctx.revert();

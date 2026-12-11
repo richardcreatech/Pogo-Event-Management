@@ -7,15 +7,6 @@
   --flash: 0;
   --s1: 1;
   --s2: 0;
-  --cream: #fff3dc;
-  --ink: #1d1a2f;
-  --coral: #ff5a4e;
-  --mint: #2fd4ab;
-  --sun: #ffc233;
-  --violet: #6a4cff;
-  --night: #17152f;
-  --night-soft: #30295f;
-  --display: "Fraunces", "Iowan Old Style", Georgia, serif;
   position: relative;
   height: 800vh;
 }
@@ -24,13 +15,7 @@
   top: 0;
   height: 100vh;
   overflow: hidden;
-  background: linear-gradient(
-    180deg,
-    #91cdf1 0%,
-    #bde8f6 58%,
-    var(--sun) 58%,
-    var(--coral) 100%
-  );
+  background: linear-gradient(#241a63, #6a4cff 58%, #ff9a8a);
 }
 .adv__moon {
   position: absolute;
@@ -62,7 +47,7 @@
   right: 0;
   bottom: 0;
   height: 28%;
-  background: var(--ink);
+  background: #241a63;
   border-top: 0.5rem solid var(--mint);
 }
 .adv__ground::before {
@@ -114,66 +99,20 @@
   opacity: 0;
   overflow: hidden;
   text-align: center;
-  background: linear-gradient(
-    180deg,
-    var(--night) 0%,
-    var(--night-soft) 68%,
-    var(--ink) 100%
-  );
-}
-
-.disc__stars {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 12% 18%, var(--cream) 0 1px, transparent 2px),
-    radial-gradient(circle at 72% 12%, var(--sun) 0 1px, transparent 2px),
-    radial-gradient(circle at 88% 32%, var(--cream) 0 1px, transparent 2px);
-  background-size: 180px 160px, 230px 210px, 260px 240px;
-  opacity: 0.72;
-}
-
-.disc__stars i {
-  position: absolute;
-  left: var(--x);
-  top: var(--y);
-  width: var(--size);
-  height: var(--size);
-  border-radius: 50%;
-  background: var(--cream);
-  box-shadow: 0 0 8px rgba(255, 243, 220, 0.72);
-  animation: disc-star-twinkle 2.8s ease-in-out var(--delay) infinite alternate;
-}
-
-#how_it_works_pg .adv .disc__copy .btn {
-  background: var(--coral);
-  color: var(--cream);
-  box-shadow: 0.35rem 0.35rem 0 var(--ink);
-}
-
-#how_it_works_pg .adv .disc__copy .btn:hover,
-#how_it_works_pg .adv .disc__copy .btn:focus-visible {
-  background: var(--sun);
-  color: var(--ink);
-  box-shadow: 0.5rem 0.5rem 0 var(--ink);
+  background: linear-gradient(#ffd27a, #ff8a7a 60%, var(--coral));
 }
 
 .disc__copy {
   position: relative;
   z-index: 2;
   padding: 13vh 1rem 0;
-  color: var(--cream);
 }
 .disc__copy h2 {
   font: 900 clamp(2.2rem, 7vw, 4.5rem)/1 var(--display);
-  color: var(--cream);
 }
 .disc__copy p {
   margin: 1rem 0 1.6rem;
   font-size: 1.15rem;
-  color: var(--mint);
 }
 
 .disc__sun {
@@ -185,9 +124,7 @@
   translate: -50% 0;
   border-radius: 50%;
   background: var(--cream);
-  box-shadow:
-    0 0 2.5rem rgba(255, 243, 220, 0.5),
-    inset -1.5rem -0.5rem 0 #e7d7ae;
+  box-shadow: 0 0 6rem rgba(255, 255, 255, 0.6);
 }
 
 .disc__hills {
@@ -195,13 +132,13 @@
   inset: auto 0 22% 0;
   height: 30%;
   animation: adv-scroll 14s linear infinite;
-  background: radial-gradient(ellipse 12rem 100% at 50% 100%, var(--violet) 98%, rgba(0, 0, 0, 0)) 0 100%/20rem 100% repeat-x;
+  background: radial-gradient(ellipse 12rem 100% at 50% 100%, #6a4cff 98%, rgba(0, 0, 0, 0)) 0 100%/20rem 100% repeat-x;
 }
 .disc__hills--far {
   height: 40%;
   opacity: 0.55;
   animation-duration: 30s;
-  background: radial-gradient(ellipse 16rem 100% at 50% 100%, var(--night-soft) 98%, rgba(0, 0, 0, 0)) 0 100%/28rem 100% repeat-x;
+  background: radial-gradient(ellipse 16rem 100% at 50% 100%, #b46bff 98%, rgba(0, 0, 0, 0)) 0 100%/28rem 100% repeat-x;
 }
 
 .disc__road {
@@ -258,7 +195,7 @@
   top: -1.3rem;
   width: 4.2rem;
   height: 1.2rem;
-  background: var(--mint);
+  background: #bdeaff;
   border-radius: 0.8rem 0.9rem 0 0;
 }
 .car__light {
@@ -279,7 +216,7 @@
   border-radius: 50%;
   border: 0.5rem solid var(--ink);
   animation: adv-spin 0.45s linear infinite;
-  background: conic-gradient(var(--cream) 0 12%, var(--ink) 0 25%, var(--cream) 0 37%, var(--ink) 0 50%, var(--cream) 0 62%, var(--ink) 0 75%, var(--cream) 0 87%, var(--ink) 0);
+  background: conic-gradient(#ccc 0 12%, var(--ink) 0 25%, #ccc 0 37%, var(--ink) 0 50%, #ccc 0 62%, var(--ink) 0 75%, #ccc 0 87%, var(--ink) 0);
 }
 .car__wheel--l {
   left: 1.1rem;
@@ -339,7 +276,7 @@
   perspective: 50rem;
   border: 0.6rem solid var(--ink);
   border-radius: 50% 50% 0 0/38% 38% 0 0;
-  background: linear-gradient(var(--cream), var(--sun) 45%, var(--mint));
+  background: linear-gradient(#fff, #fff6c8 45%, var(--mint));
   box-shadow: 0 0 calc(1rem + var(--door) * 6rem) var(--mint);
 }
 .door__panel {
@@ -348,7 +285,7 @@
   border-radius: inherit;
   transform-origin: 0 50%;
   transform: rotateY(calc(var(--door) * -105deg));
-  background: radial-gradient(circle at 30% 25%, rgba(255, 243, 220, 0.5333333333) 0 0.2rem, rgba(0, 0, 0, 0) 0.25rem) 0 0/2rem 2rem, linear-gradient(135deg, var(--violet), var(--night-soft));
+  background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.5333333333) 0 0.2rem, rgba(0, 0, 0, 0) 0.25rem) 0 0/2rem 2rem, linear-gradient(135deg, var(--violet), #4a2fc2);
 }
 .door__panel::after {
   content: "";
@@ -465,8 +402,8 @@
   width: 0.9rem;
   height: 0.55rem;
   border-radius: 50%;
-  background: var(--coral);
-  box-shadow: 3.3rem 0 0 var(--coral);
+  background: #ff7a8a;
+  box-shadow: 3.3rem 0 0 #ff7a8a;
 }
 .hero__mouth {
   position: absolute;
@@ -475,7 +412,7 @@
   width: 0.7rem;
   height: calc(0.15rem + var(--wake) * 0.55rem);
   margin-left: -0.35rem;
-  background: var(--ink);
+  background: #7a2a2a;
   border-radius: 0 0 1rem 1rem;
 }
 .hero__arm {
@@ -545,16 +482,6 @@
 @keyframes adv-twinkle {
   to {
     opacity: 0.4;
-  }
-}
-@keyframes disc-star-twinkle {
-  0% {
-    opacity: 0.38;
-    transform: scale(0.82);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1.18);
   }
 }
 @keyframes adv-breathe {
@@ -627,35 +554,5 @@
   }
   to {
     translate: -40% 0;
-  }
-}
-
-@media (max-width: 640px) {
-  .disc__copy {
-    padding: 10vh 1.25rem 0;
-  }
-
-  .disc__copy h2 {
-    font-size: clamp(2rem, 10vw, 3.25rem);
-  }
-
-  .disc__copy p {
-    max-width: 28rem;
-    margin-right: auto;
-    margin-left: auto;
-  }
-
-  .disc__stars i:nth-child(n + 13) {
-    display: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .adv__stars,
-  .disc__stars,
-  .disc__stars i,
-  .adv__moon,
-  .adv__flash {
-    animation: none !important;
   }
 }
